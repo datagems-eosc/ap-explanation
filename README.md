@@ -167,6 +167,8 @@ Copy `.env.example` to `.env` and fill in the values.
 | `POSTGRES_TIMESCALE_HOST` | No | — | Fallback PostgreSQL host (e.g. a Timescale instance). If set, the service retries here when the target database is not found on the primary host |
 | `POSTGRES_TIMESCALE_PORT` | No | `5433` | Port for the fallback PostgreSQL host |
 
+A role that is not a superuser needs a few grants in each database: see [Database privileges](docs/docs/configuration.md#database-privileges).
+
 ### Infrastructure
 
 | Variable | Required | Default | Description |

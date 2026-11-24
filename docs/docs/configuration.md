@@ -17,6 +17,47 @@ Copy `.env.example` to `.env` and fill in the values.
 | `POSTGRES_TIMESCALE_HOST` | No | — | Fallback PostgreSQL host (e.g. a Timescale instance). If set, the service retries here when the target database is not found on the primary host |
 | `POSTGRES_TIMESCALE_PORT` | No | `5433` | Port for the fallback PostgreSQL host |
 
+#### Database privileges
+
+A superuser role needs nothing more. A role that is not one needs, in every database the service queries (ProvSQL 1.14), what a superuser grants with:
+
+```sql
+-- psql -d <database> -v role=<service role> -f grants.sql
+\set ON_ERROR_STOP on
+
+-- ProvSQL: only a superuser can install it
+CREATE EXTENSION IF NOT EXISTS provsql CASCADE;
+GRANT USAGE ON SCHEMA provsql TO :"role";
+
+-- Connect, and the temporary table and view each query uses
+GRANT CONNECT, TEMPORARY ON DATABASE :"DBNAME" TO :"role";
+
+-- Read the tables the APs query (adapt the schema). Covers the tables that exist now: rerun
+-- after adding tables, or the circuit store cleanup fails on them
+GRANT USAGE ON SCHEMA public TO :"role";
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO :"role";
+
+-- Bound a query's temporary files (PROVENANCE_TEMP_FILE_LIMIT), cluster-wide. Without it, the
+-- service logs a warning on every query and leaves them unbounded
+GRANT SET ON PARAMETER temp_file_limit TO :"role";
+
+-- Reclaim the circuit store: circuit_cleanup reads the provenance column of every table,
+-- ProvSQL's own included
+GRANT SELECT ON provsql.update_provenance TO :"role";
+
+-- Keep the result of a provenance query in a table, as every aggregate query does: ProvSQL
+-- records the table in table_info, with the role's rights
+GRANT SELECT, INSERT, UPDATE ON provsql.table_info TO :"role";
+
+-- Drop a table: ProvSQL's cleanup_table_info event trigger deletes from this registry, with
+-- the role's rights. Without it, no DROP TABLE works in the database
+GRANT SELECT, DELETE ON provsql.provenance_mapping_registry TO :"role";
+```
+
+- Annotating a table (`add_provenance`) adds a column to it, which only its owner can do. Make the role own the tables it annotates (`ALTER TABLE ... OWNER TO`), or have their owner annotate them first (`SELECT provsql.add_provenance('public.<table>')`).
+- The CSV data sources' database (`playground`) also needs `GRANT CREATE ON DATABASE playground`: each task loads its files into a schema of its own, dropped afterwards.
+- A table annotated by an older ProvSQL has a `provsql` column but no `provenance_guard` trigger, and queries on it fail with *Table is not annotated*. Drop its `provsql` column, and what ap-explanation 1.x left with it: its `provsql_ref` column (else it shows in `SELECT *` answers), its `<table>_provkey` and `<table>_prov<semiring>` tables and the `*_mapping` views. Dropping those tables needs the `provenance_mapping_registry` grant above. The service annotates the table again on its next query.
+
 ### Infrastructure
 
 | Variable | Required | Default | Description |

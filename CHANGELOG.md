@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Docs
+
+- **Database privileges** — the grants a service role that is not a superuser needs in each database, as one SQL snippet, in Configuration. ProvSQL 1.14 needs some of its own tables to be writable by that role.
+
 ## v2.1.0 — 2026-11-24
 
 ### New Features

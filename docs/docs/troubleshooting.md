@@ -24,7 +24,7 @@ Or install ProvSQL manually on your PostgreSQL instance.
 
 **Error:** `Table 'students' in schema 'public' is not annotated. Please annotate the table first.`
 
-**Cause:** Attempting to compute provenance before annotating tables
+**Cause:** Attempting to compute provenance before annotating tables, or tables annotated by an older ProvSQL: they have a `provsql` column but no `provenance_guard` trigger, and the service does not annotate them again. Drop their `provsql` column and ap-explanation 1.x's leftovers (see [Database privileges](configuration.md#database-privileges))
 
 **Solution:** Use the managed lifecycle, which handles annotation automatically:
 ```bash
