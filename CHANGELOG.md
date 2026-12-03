@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Breaking Changes
+
+- **Authorization** ([#36](https://github.com/datagems-eosc/ap-explanation/issues/36)) — the caller needs a DataGEMS realm role. Explaining an AP needs the `dg_ds-download` grant on the dataset holding its `RelationalDatabase` / `CsvSet` node, looked up in MoMa; `dg_admin`, `dg_dataset-curator` and `dg_system` skip it. A task's result is readable by its submitter only (and by those roles). New settings: `MOMA_URL`, `PERMISSIONS_GATEWAY_URL`; `OIDC_CLIENT_SECRET` now logs the service in to MoMa; `OIDC_EXCHANGE_SCOPE` is no longer read.
+- **Error format** ([#37](https://github.com/datagems-eosc/ap-explanation/issues/37)) — every 4XX/5XX body is a DataGEMS error object (`source`, `code`, `visibility`, `message`, `correlationId`, …), listed in the docs' Error codes page. `detail` is kept. A 500 no longer returns the exception's text.
+
+### New Features
+
+- `/api/v1/health` returns the running version, from the release tag ([#35](https://github.com/datagems-eosc/ap-explanation/issues/35)).
+
 ### Docs
 
 - **Database privileges** — the grants a service role that is not a superuser needs in each database, as one SQL snippet, in Configuration. ProvSQL 1.14 needs some of its own tables to be writable by that role.

@@ -51,6 +51,7 @@ dependencies = [
     "opentelemetry-instrumentation-starlette==0.64b0",
     "opentelemetry-instrumentation-tortoiseorm==0.64b0",
     "opentelemetry-instrumentation-urllib3==0.64b0",
+    "aiohttp>=3.14.3",
 ]
 
 [dependency-groups]

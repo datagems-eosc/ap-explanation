@@ -11,6 +11,7 @@ nav:
   - Configuration: configuration.md
   - Development: development.md
   - Troubleshooting: troubleshooting.md
+  - Error codes: error-codes.md
   - API: openapi.md
   - Home: https://datagems-eosc.github.io/
 

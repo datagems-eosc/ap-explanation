@@ -4,7 +4,7 @@ from celery.result import AsyncResult
 from fastapi import Depends
 from pydantic import BaseModel
 
-from ap_explanation.api.middlewares.auth import require_authentication
+from ap_explanation.api.middlewares.auth import task_access
 from ap_explanation.celery_app import celery_app
 
 TaskStatus = Literal["pending", "started",
@@ -20,11 +20,12 @@ class TaskStatusResponse(BaseModel):
 
 def get_managed_task_status(
         task_id: str,
-        _auth: Annotated[dict[str, Any] | None, Depends(require_authentication())],
+        _access: Annotated[None, Depends(task_access)],
 ) -> TaskStatusResponse:
     """Return the current status and (if completed) the result of a managed explanation task.
 
     Poll this endpoint after POST /aps/explanation or POST /aps/explanation/{semiring_name}.
+    Only the task's submitter may read it, or an admin, curator or system caller.
     """
     async_result: AsyncResult[Any] = celery_app.AsyncResult(task_id)
     celery_status = (async_result.status or "pending").lower()

@@ -30,6 +30,7 @@ class ProvenanceAnalyticalPattern(AnalyticalPattern):
     validation_chain: ClassVar[ValidationStep] = StructureStep()
     # Set by check_prov_structure, which refuses an AP without them
     _data_source: DataSource = PrivateAttr()
+    _source_node: Data = PrivateAttr()
     _query: str = PrivateAttr()
 
     @model_validator(mode="after")
@@ -66,15 +67,15 @@ class ProvenanceAnalyticalPattern(AnalyticalPattern):
         # consuming operator's node, because that is where it looks for
         # `properties.mapping` (see resolve_operator_input_values). Those edges
         # are wiring, not data sources.
-        found: list[DataSource] = []
+        found: list[tuple[Data, DataSource]] = []
         for source in self.neighbors(prov_node, EdgeLabel.input, Data, incoming=True):
             match source:
                 case RelationalDatabase():
-                    found.append(RelationalDbDataSource(
-                        base_node=source, data_nodes=self._contained(source, Table)))
+                    found.append((source, RelationalDbDataSource(
+                        base_node=source, data_nodes=self._contained(source, Table))))
                 case CsvSet():
-                    found.append(CsvSetDataSource(
-                        base_node=source, data_nodes=self._contained(source, Data)))
+                    found.append((source, CsvSetDataSource(
+                        base_node=source, data_nodes=self._contained(source, Data))))
 
         if not found:
             raise ValueError(
@@ -88,13 +89,18 @@ class ProvenanceAnalyticalPattern(AnalyticalPattern):
                 "but only a single data source per AP is supported!"
             )
 
-        self._data_source = found[0]
+        self._source_node, self._data_source = found[0]
         return self
 
     @property
     def data_source(self) -> DataSource:
         """The data source the provenance operator reads."""
         return self._data_source
+
+    @property
+    def source_node(self) -> Data:
+        """The node the provenance operator reads: a RelationalDatabase or a CsvSet."""
+        return self._source_node
 
     @property
     def query(self) -> str:

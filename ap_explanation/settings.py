@@ -46,8 +46,12 @@ class Settings(BaseSettings):
 
     oidc_issuer: str | None = None
     oidc_client_id: str | None = None
+    # With the client id, logs ap-explanation's service account in to call MoMa
     oidc_client_secret: str | None = None
-    oidc_exchange_scope: str | None = None
+    # moma-management, which says which datasets hold the node an AP reads
+    moma_url: str | None = None
+    # dg-app-api, which answers the caller's dataset context grants
+    permissions_gateway_url: str | None = None
     jwks_ttl_seconds: int = 300
 
 

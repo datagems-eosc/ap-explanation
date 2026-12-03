@@ -24,6 +24,8 @@ from ap_explanation.internal.cache import CacheProvider, RedisCacheProvider
 from ap_explanation.internal.semaphore import RedisSemaphore, Semaphore
 from ap_explanation.repositories.seeders.seed import seed_database
 from ap_explanation.services.authentication import Authentication
+from ap_explanation.services.authorization import DatagemsAuthorizationService
+from ap_explanation.services.moma import MomaClient
 from ap_explanation.services.provenance import ProvenanceService
 from ap_explanation.settings import QueryLimits, settings
 
@@ -163,9 +165,28 @@ def get_authentication_service() -> Authentication | None:
         issuer=settings.oidc_issuer,
         ttl=settings.jwks_ttl_seconds,
         client_id=settings.oidc_client_id,
-        client_secret=settings.oidc_client_secret,
-        exchange_scope=settings.oidc_exchange_scope,
     )
+
+
+@lru_cache(maxsize=1)
+def get_authorization_service() -> DatagemsAuthorizationService | None:
+    """The permissions gateway client; None turns the dataset grant checks off."""
+    if not settings.permissions_gateway_url:
+        logger.warning("PERMISSIONS_GATEWAY_URL not set, dataset grant checks disabled")
+        return None
+    return DatagemsAuthorizationService(settings.permissions_gateway_url)
+
+
+@lru_cache(maxsize=1)
+def get_moma_client() -> MomaClient | None:
+    """The MoMa client; None when not configured, and then only admin, curator
+    and system callers may explain an AP."""
+    if not (settings.moma_url and settings.oidc_issuer
+            and settings.oidc_client_id and settings.oidc_client_secret):
+        logger.warning("MOMA_URL or the OIDC client not set, dataset lookups disabled")
+        return None
+    return MomaClient(settings.moma_url, settings.oidc_issuer,
+                      settings.oidc_client_id, settings.oidc_client_secret)
 
 
 async def find_database(db_name: str) -> str:

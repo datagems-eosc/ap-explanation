@@ -137,23 +137,24 @@ When `LLM_API_BASE` is not set, natural-language explanations are silently disab
 | `LLM_SSL_VERIFY` | No | `true` | Set to `false` to disable TLS certificate verification for the LLM endpoint (useful for self-hosted models with self-signed certs) |
 | `LLM_TIMEOUT` | No | `300` | Seconds to wait for a completion before giving up. Without it an unresponsive endpoint stalls the explain task for as long as it holds the per-database lock |
 
-### Authentication (OIDC)
-
-When `OIDC_ISSUER` is not set, authentication is **disabled** and all endpoints are publicly accessible.
+### Authentication and authorization (OIDC)
 
 | Variable | Required | Default | Description |
 |---|---|---|---|
-| `OIDC_ISSUER` | No | — | OIDC issuer URL (e.g. `https://keycloak.example.com/realms/myrealm`). If not set, authentication is disabled |
-| `OIDC_CLIENT_ID` | If `OIDC_ISSUER` set | — | Client ID used to validate the JWT audience and for token exchange |
-| `OIDC_CLIENT_SECRET` | If `OIDC_ISSUER` set | — | Client secret used for token exchange |
-| `OIDC_EXCHANGE_SCOPE` | If `OIDC_ISSUER` set | — | Scope requested during the OIDC token exchange flow |
+| `OIDC_ISSUER` | No | — | OIDC issuer URL (e.g. `https://keycloak.example.com/realms/myrealm`). If not set, authentication and authorization are **disabled** and all endpoints are publicly accessible |
+| `OIDC_CLIENT_ID` | If `OIDC_ISSUER` set | — | Client ID: the audience tokens must carry, and the service account that looks datasets up in MoMa |
+| `OIDC_CLIENT_SECRET` | For dataset lookups | — | Secret of that client, for its client-credentials token |
+| `MOMA_URL` | For dataset lookups | — | moma-management base URL (e.g. `http://moma-management-new-service:5000`). Without it, or without the client secret, only admin, curator and system callers may explain an AP |
+| `PERMISSIONS_GATEWAY_URL` | No | — | dg-app-api base URL, which answers the caller's dataset grants. If not set, only the token is checked |
 | `JWKS_TTL_SECONDS` | No | `300` | How long (seconds) the JWKS public key cache is valid before being refreshed |
 
-When enabled, every protected endpoint requires `Authorization: Bearer <token>`. The service:
+When enabled, every endpoint but `/`, `/api/v1/health` and `/api/v1/ready` requires `Authorization: Bearer <token>`:
 
-1. Fetches the JWKS from `{OIDC_ISSUER}/protocol/openid-connect/certs` (cached for `JWKS_TTL_SECONDS`)
-2. Validates the token signature (RS256), issuer, and audience
-3. Binds `UserId` (`sub`) and `ClientId` (`azp`) from the JWT claims to the structured logs for the request
+1. **Token:** signature (RS256, JWKS from `{OIDC_ISSUER}/protocol/openid-connect/certs`), issuer, audience and expiry are checked; `UserId` (`sub`) and `ClientId` (`azp`) are bound to the request's logs. The caller needs a DataGEMS realm role (`realm_access.roles`): `dg_user`, `dg_dataset-uploader`, `dg_dataset-curator`, `dg_admin` or `dg_system`.
+2. **Explaining an AP** (`POST /api/v1/aps/explanation[/{semiring}]`) returns rows of the dataset the AP reads, so it needs the `dg_ds-download` grant on that dataset. The service asks MoMa, as its own service account, which datasets hold the AP's `RelationalDatabase` / `CsvSet` node, then asks the gateway whether the caller holds the grant. `dg_admin`, `dg_dataset-curator` and `dg_system` skip both. A node MoMa does not know is for them only.
+3. **Reading a task** (`GET /api/v1/aps/explanation/{task_id}`): only its submitter, or an admin, curator or system caller. Anyone else gets `404`.
+
+The error responses are listed in [Error codes](error-codes.md).
 
 ### Observability (OpenTelemetry)
 

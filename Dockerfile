@@ -25,6 +25,10 @@ CMD [ "uv", "run", "pytest" ]
 # Actual production image
 FROM builder AS prod
 
+# The release tag, reported by /api/v1/health
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
 RUN uv sync --frozen
 
 CMD [ "uv", "run", "opentelemetry-instrument", "python", "ap_explanation/main.py" ]

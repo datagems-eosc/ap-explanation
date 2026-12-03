@@ -60,3 +60,4 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           target: prod
           labels: ${{ steps.meta.outputs.labels }}
+          build-args: APP_VERSION=${{ github.ref_name }}
