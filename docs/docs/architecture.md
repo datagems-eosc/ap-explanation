@@ -105,7 +105,7 @@ An aggregate's formula has a term per row aggregated, millions on a large table.
 
 ### SQL Support
 - **Query types**: Only `SELECT` queries are supported
-- **ProvSQL version**: 1.14 or later is required (`plain()` for `LIMIT`, `HAVING` support, `sr_formula_rows` for aggregates)
+- **ProvSQL version**: 1.14.1 or later is required (statistics on a newly annotated table, `plain()` for `LIMIT`, `HAVING` support, `sr_formula_rows` for aggregates)
 - **EXCEPT / INTERSECT**: Not supported in query rewriting
 
 ### Aggregates

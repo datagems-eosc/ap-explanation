@@ -3,7 +3,7 @@
 [![Commit activity](https://img.shields.io/github/commit-activity/m/datagems-eosc/ap-explanation)](https://img.shields.io/github/commit-activity/m/datagems-eosc/ap-explanation)
 [![License](https://img.shields.io/github/license/datagems-eosc/ap-explanation)](https://img.shields.io/github/license/datagems-eosc/ap-explanation)
 
-A FastAPI service that explains **where SQL query results come from**, using [ProvSQL](https://github.com/PierreSenellart/provsql) (1.14 or later) to track data lineage through joins, aggregations, and transformations.
+A FastAPI service that explains **where SQL query results come from**, using [ProvSQL](https://github.com/PierreSenellart/provsql) (1.14.1 or later) to track data lineage through joins, aggregations, and transformations.
 
 Given a query, the service returns one or more provenance annotations:
 

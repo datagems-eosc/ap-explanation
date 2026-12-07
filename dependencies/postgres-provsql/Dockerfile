@@ -22,7 +22,7 @@ RUN apt-get update && apt-get install -y \
 
 # Declared here, not above: a RUN after an ARG is rebuilt when its value changes,
 # and a new ProvSQL must not reinstall the build dependencies
-ARG PROVSQL_VERSION=v1.14.0
+ARG PROVSQL_VERSION=v1.14.1
 
 # Compile and install ProvSQL
 RUN git clone --branch ${PROVSQL_VERSION} --depth 1 https://github.com/PierreSenellart/provsql.git /provsql

@@ -1,6 +1,7 @@
 
 
 import pytest
+from psycopg import AsyncConnection
 
 from ap_explanation.domains.provenance.semiring import DbSemiring
 from ap_explanation.errors import TableOrSchemaNotFoundError
@@ -22,6 +23,20 @@ async def test_ok_annotation_lifecycle(provenance_service: ProvenanceService, te
     await remove()
     await remove()  # no longer annotated: nothing to do
     assert await annotate() is True  # annotated anew
+
+
+@pytest.mark.asyncio
+async def test_ok_annotation_analyzes_the_new_column(
+    provenance_service: ProvenanceService, db_connection: AsyncConnection, test_schema: TestSchema
+):
+    """Without statistics, the planner scans the whole table to look up a few tokens."""
+    await provenance_service.annotate_dataset(test_schema.table, test_schema.schema)
+
+    cursor = await db_connection.execute(
+        "SELECT 1 FROM pg_stats WHERE schemaname = %s AND tablename = %s AND attname = 'provsql'",
+        (test_schema.schema, test_schema.table),
+    )
+    assert await cursor.fetchone()
 
 
 @pytest.mark.asyncio

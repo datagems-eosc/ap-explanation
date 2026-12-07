@@ -71,7 +71,7 @@ def provsql_image(tmp_path_factory: pytest.TempPathFactory) -> str:
                 # Pin explicitly: an unset arg used to fall through to the
                 # Dockerfile default, so the suite validated against a different
                 # ProvSQL than docker-compose runs.
-                "PROVSQL_VERSION": "v1.14.0",
+                "PROVSQL_VERSION": "v1.14.1",
             },
         ).build()
     return "testdb:latest"

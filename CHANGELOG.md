@@ -5,6 +5,7 @@
 ### Breaking Changes
 
 - **Authorization** ([#36](https://github.com/datagems-eosc/ap-explanation/issues/36)) — the caller needs a DataGEMS realm role. Explaining an AP needs the `dg_ds-download` grant on the dataset holding its `RelationalDatabase` / `CsvSet` node, looked up in MoMa; `dg_admin`, `dg_dataset-curator` and `dg_system` skip it. A task's result is readable by its submitter only (and by those roles). New settings: `MOMA_URL`, `PERMISSIONS_GATEWAY_URL`; `OIDC_CLIENT_SECRET` now logs the service in to MoMa; `OIDC_EXCHANGE_SCOPE` is no longer read.
+- **ProvSQL 1.14.1 required** — annotating a table rewrites it instead of updating every row, about 3 times as fast, and gathers statistics on the new `provsql` column. Without them, the first query on a newly annotated table could scan the whole table and hit the statement timeout. Upgrade every database server first: the `postgres-provsql:17-v1.14.1` image upgrades the extension of an existing volume on start. A backup started while a table is being annotated holds it empty (see Database privileges).
 - **Error format** ([#37](https://github.com/datagems-eosc/ap-explanation/issues/37)) — every 4XX/5XX body is a DataGEMS error object (`source`, `code`, `visibility`, `message`, `correlationId`, …), listed in the docs' Error codes page. `detail` is kept. A 500 no longer returns the exception's text.
 
 ### New Features

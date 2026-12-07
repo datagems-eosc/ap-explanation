@@ -19,7 +19,7 @@ Copy `.env.example` to `.env` and fill in the values.
 
 #### Database privileges
 
-A superuser role needs nothing more. A role that is not one needs, in every database the service queries (ProvSQL 1.14), what a superuser grants with:
+A superuser role needs nothing more. A role that is not one needs, in every database the service queries (ProvSQL 1.14.1), what a superuser grants with:
 
 ```sql
 -- psql -d <database> -v role=<service role> -f grants.sql
@@ -55,6 +55,7 @@ GRANT SELECT, DELETE ON provsql.provenance_mapping_registry TO :"role";
 ```
 
 - Annotating a table (`add_provenance`) adds a column to it, which only its owner can do. Make the role own the tables it annotates (`ALTER TABLE ... OWNER TO`), or have their owner annotate them first (`SELECT provsql.add_provenance('public.<table>')`).
+- Annotating a table rewrites it, in one transaction holding an exclusive lock on it. A backup (`pg_dump`) started meanwhile holds the table empty, without an error. On a large table, annotate it by hand outside backup hours rather than leaving it to the service's first query.
 - The CSV data sources' database (`playground`) also needs `GRANT CREATE ON DATABASE playground`: each task loads its files into a schema of its own, dropped afterwards.
 - A table annotated by an older ProvSQL has a `provsql` column but no `provenance_guard` trigger, and queries on it fail with *Table is not annotated*. Drop its `provsql` column, and what ap-explanation 1.x left with it: its `provsql_ref` column (else it shows in `SELECT *` answers), its `<table>_provkey` and `<table>_prov<semiring>` tables and the `*_mapping` views. Dropping those tables needs the `provenance_mapping_registry` grant above. The service annotates the table again on its next query.
 
