@@ -66,6 +66,7 @@ GRANT SELECT, DELETE ON provsql.provenance_mapping_registry TO :"role";
 | `REDIS_BROKER_URI` | No | `redis://redis:6379/0` | Redis URL used as Celery broker, result backend, cache and distributed lock |
 | `USE_EMBEDDED_CELERY_WORKER` | No | `true` | Start a Celery worker inside the FastAPI process. Set to `false` when using standalone workers |
 | `WORKER_CONCURRENCY` | No | `2` | Tasks a worker runs at once, embedded or standalone. A task waiting for its database's lock or for the row budget holds its slot, so with 2, two tasks on a busy database block those of the others. It does not bound PostgreSQL's memory, but more tasks need more free disk: see [Queries at once](#queries-at-once) |
+| `CACHE_TTL_SECONDS` | No | `3600` | How long (seconds) an explanation stays in the Redis cache. A task asking for the same AP meanwhile gets it without querying the database, even if the data changed |
 | `S3_MOUNT_PATH` | No | `/mnt/s3` | Local path where CSV source files are mounted (used by the CSV data source) |
 | `ROOT_PATH` | No | `""` | API root path when behind a reverse proxy |
 

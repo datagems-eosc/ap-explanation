@@ -77,7 +77,7 @@ def explain_task(
     """
     Run the explanation of an AP in a dedicated thread.
     To prevent side effect, only one task can run at a time for a given database.
-    The result is cached for 1 hour, so that subsequent tasks with the same AP and semiring can skip the DB work.
+    The result is cached for CACHE_TTL_SECONDS (1 hour by default), so that subsequent tasks with the same AP and semiring can skip the DB work.
 
     :param ap_dict: The AP to explain. As dict because Celery tasks must be serializable.
     :param semiring_name: The semiring to use for the explanation. If None, all configured semirings are used.

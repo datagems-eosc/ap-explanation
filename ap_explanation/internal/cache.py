@@ -4,6 +4,8 @@ from typing import Any, Protocol, cast
 
 import redis
 
+from ap_explanation.settings import settings
+
 
 class CacheProvider(Protocol):
     """Protocol for caching serialisable results by a string key.
@@ -29,10 +31,10 @@ class RedisCacheProvider:
     """``CacheProvider`` backed by Redis.
 
     Values are serialised as JSON so that any JSON-compatible Python object can
-    be round-tripped.  The default TTL matches the Celery result expiry (1 h).
+    be round-tripped.  The default TTL is ``CACHE_TTL_SECONDS``.
     """
 
-    DEFAULT_TTL = 3600  # seconds
+    DEFAULT_TTL = settings.cache_ttl_seconds
 
     def __init__(self, redis_url: str):
         self._client = redis.from_url(redis_url)  # pyright: ignore[reportUnknownMemberType]

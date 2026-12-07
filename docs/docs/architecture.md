@@ -160,7 +160,7 @@ Key points:
 
 ### Caching and Locking
 
-- **Redis Cache** (`RedisCacheProvider`): Results are cached under a SHA-256 key derived from all input parameters. Cache hits skip the database entirely. Default TTL is 1 hour.
+- **Redis Cache** (`RedisCacheProvider`): Results are cached under a SHA-256 key derived from all input parameters. Cache hits skip the database entirely. The TTL is `CACHE_TTL_SECONDS` (1 hour by default); an entry is not invalidated when the data changes.
 - **Semaphore** (`RedisSemaphore`): named capacities shared by every worker through Redis, held a number of units at a time. Holds are granted in order (a large one is not starved by small ones), extended while their holder runs however long that is, expired a minute after a holder that crashed, and timed by Redis's clock. Two uses:
     - **Per-database lock** (`explain_lock:{db_name}`, 1 unit of 1): only one explain task runs against a given database at a time, preventing annotation conflicts. A task waits up to 2 hours for it: annotating tens of millions of rows takes an hour.
     - **Row budget per server** (`row_budget:{host}:{port}`): the rows of aggregates the provenance queries of a PostgreSQL server build at once (see [Configuration](configuration.md#one-budget-per-server)).

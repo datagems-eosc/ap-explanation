@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     # server's row budget holds its slot, so more slots keep a busy database from
     # blocking the others; the row budget, not this, bounds the queries on a server.
     worker_concurrency: PositiveInt = 2
+    # How long an explanation stays cached. Not invalidated when the data changes
+    cache_ttl_seconds: PositiveInt = 3600
 
     postgres_user: str | None = None
     postgres_password: str | None = None

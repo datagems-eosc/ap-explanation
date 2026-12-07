@@ -10,6 +10,7 @@
 
 ### New Features
 
+- **`CACHE_TTL_SECONDS`** — how long an explanation stays cached (default 3600, as before).
 - `/api/v1/health` returns the running version, from the release tag ([#35](https://github.com/datagems-eosc/ap-explanation/issues/35)).
 
 ### Docs

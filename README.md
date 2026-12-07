@@ -176,6 +176,7 @@ A role that is not a superuser needs a few grants in each database: see [Databas
 | `REDIS_BROKER_URI` | No | `redis://redis:6379/0` | Redis URL used as Celery broker, result backend, cache and distributed lock |
 | `USE_EMBEDDED_CELERY_WORKER` | No | `true` | Start a Celery worker inside the FastAPI process. Set to `false` when using standalone workers |
 | `WORKER_CONCURRENCY` | No | `2` | Tasks a worker runs at once. See [Queries at once](docs/docs/configuration.md#queries-at-once) |
+| `CACHE_TTL_SECONDS` | No | `3600` | How long (seconds) an explanation stays cached, even if the data changes |
 | `S3_MOUNT_PATH` | No | `/mnt/s3` | Local path where CSV source files are mounted (used by the CSV data source) |
 | `ROOT_PATH` | No | `""` | API root path when behind a reverse proxy |
 
