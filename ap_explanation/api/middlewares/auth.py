@@ -44,6 +44,7 @@ from ap_explanation.services.moma import (
     MomaFailedError,
     MomaUnreachableError,
 )
+from ap_explanation.settings import settings
 
 logger = logging.getLogger(__name__)
 
@@ -183,8 +184,8 @@ async def require_explain_access(
 
 
 # Longer than a task can wait for its database's lock (2 h, di.locked), run,
-# and keep its result (1 h after it ends, celery_app.result_expires).
-TASK_OWNER_TTL = 24 * 3600
+# and keep its result for the configured cache TTL after it ends.
+TASK_OWNER_TTL = max(24 * 3600, settings.cache_ttl_seconds)
 
 
 def _owner_key(task_id: str) -> str:

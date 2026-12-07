@@ -25,6 +25,6 @@ celery_app.conf.update(
     accept_content=["json"],
     timezone="UTC",
     enable_utc=True,
-    result_expires=3600,  # Results are kept for 1 hour
+    result_expires=settings.cache_ttl_seconds,
     worker_concurrency=settings.worker_concurrency,
 )
