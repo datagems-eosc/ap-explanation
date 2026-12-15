@@ -28,11 +28,11 @@ clean-build: ## Clean build artifacts
 
 .PHONY: docs-test
 docs-test: ## Test if documentation can be built without warnings or errors
-	@uv run mkdocs build -s
+	@uv run mkdocs build -s --config-file docs/mkdocs.yml
 
 .PHONY: docs
 docs: ## Build and serve the documentation
-	@uv run mkdocs serve
+	@uv run mkdocs serve --config-file docs/mkdocs.yml
 
 
 .PHONY: help

@@ -21,6 +21,8 @@ Provenance annotations enable:
 - [Configuration](configuration.md) - How to configure the service
 - [Architecture](architecture.md) - Technical architecture details
 
+For any questions, you can consult the FAQ, check if there is a relevant [issue](https://github.com/datagems-eosc/ap-explanation/issues) answering your question or contact the [DataGEMS Help Desk](https://datagems.eu/contact-us/).
+
 ## Working with Analytical Patterns (AP)
 
 The service processes **Analytical Patterns (AP)** in PG-JSON format—a graph structure with nodes and edges representing database operations.
