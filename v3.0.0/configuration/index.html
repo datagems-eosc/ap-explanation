@@ -1,0 +1,1536 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://datagems-eosc.github.io/ap-explanation/v3.0.0/configuration/">
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="../development/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../images/favicon.jpg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Configuration - Analytical Pattern Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/custom-footer.css">
+    
+      <link rel="stylesheet" href="../stylesheets/mkdocsoad.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configuration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+    
+  <div>
+    You're not viewing the latest version.
+    <a href="../..">
+      <strong>Click here to go to latest.</strong>
+    </a>
+  </div>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL(".."),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Analytical Pattern Docs" class="md-header__button md-logo" aria-label="Analytical Pattern Docs" data-md-component="logo">
+      
+  <img src="../images/datagems-portal-icon.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Analytical Pattern Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/datagems-eosc/ap-explanation/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Analytical Pattern Docs" class="md-nav__button md-logo" aria-label="Analytical Pattern Docs" data-md-component="logo">
+      
+  <img src="../images/datagems-portal-icon.png" alt="logo">
+
+    </a>
+    Analytical Pattern Docs
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/datagems-eosc/ap-explanation/" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Environment Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#database-privileges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database privileges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provenance-query-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provenance query limits
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Provenance query limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-provenance_max_aggregated_rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing PROVENANCE_MAX_AGGREGATED_ROWS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-budget-per-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One budget per server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queries-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queries at once
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llm-natural-language-explanations-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM — Natural-language explanations (optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentication-and-authorization-oidc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication and authorization (OIDC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observability-opentelemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability (OpenTelemetry)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-connection-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Connection Behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgresql-with-provsql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL with ProvSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PostgreSQL with ProvSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#database-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-pre-configured-docker-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the Pre-configured Docker Image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../error-codes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../openapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://datagems-eosc.github.io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Environment Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Environment Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PostgreSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#database-privileges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database privileges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#infrastructure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Infrastructure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provenance-query-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provenance query limits
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Provenance query limits">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#choosing-provenance_max_aggregated_rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing PROVENANCE_MAX_AGGREGATED_ROWS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-budget-per-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One budget per server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queries-at-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queries at once
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llm-natural-language-explanations-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM — Natural-language explanations (optional)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#authentication-and-authorization-oidc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication and authorization (OIDC)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observability-opentelemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observability (OpenTelemetry)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-connection-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Connection Behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgresql-with-provsql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL with ProvSQL
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PostgreSQL with ProvSQL">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#database-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-the-pre-configured-docker-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the Pre-configured Docker Image
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h1>
+<p>This document describes how to configure the AP Explanation service for different environments.</p>
+<h2 id="environment-variables">Environment Variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h2>
+<p>Copy <code>.env.example</code> to <code>.env</code> and fill in the values.</p>
+<h3 id="postgresql">PostgreSQL<a class="headerlink" href="#postgresql" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POSTGRES_USER</code></td>
+<td>Yes</td>
+<td>—</td>
+<td>PostgreSQL username</td>
+</tr>
+<tr>
+<td><code>POSTGRES_PASSWORD</code></td>
+<td>Yes</td>
+<td>—</td>
+<td>PostgreSQL password</td>
+</tr>
+<tr>
+<td><code>POSTGRES_HOST</code></td>
+<td>Yes</td>
+<td>—</td>
+<td>Primary PostgreSQL host</td>
+</tr>
+<tr>
+<td><code>POSTGRES_PORT</code></td>
+<td>No</td>
+<td><code>5432</code></td>
+<td>Primary PostgreSQL port</td>
+</tr>
+<tr>
+<td><code>POSTGRES_TIMESCALE_HOST</code></td>
+<td>No</td>
+<td>—</td>
+<td>Fallback PostgreSQL host (e.g. a Timescale instance). If set, the service retries here when the target database is not found on the primary host</td>
+</tr>
+<tr>
+<td><code>POSTGRES_TIMESCALE_PORT</code></td>
+<td>No</td>
+<td><code>5433</code></td>
+<td>Port for the fallback PostgreSQL host</td>
+</tr>
+</tbody>
+</table>
+<h4 id="database-privileges">Database privileges<a class="headerlink" href="#database-privileges" title="Permanent link">&para;</a></h4>
+<p>A superuser role needs nothing more. A role that is not one needs, in every database the service queries (ProvSQL 1.14.1), what a superuser grants with:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- psql -d &lt;database&gt; -v role=&lt;service role&gt; -f grants.sql</span>
+<span class="err">\</span><span class="k">set</span><span class="w"> </span><span class="n">ON_ERROR_STOP</span><span class="w"> </span><span class="k">on</span>
+
+<span class="c1">-- ProvSQL: only a superuser can install it</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="n">EXTENSION</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="n">provsql</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="n">provsql</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="ss">"role"</span><span class="p">;</span>
+
+<span class="c1">-- Connect, and the temporary table and view each query uses</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">CONNECT</span><span class="p">,</span><span class="w"> </span><span class="k">TEMPORARY</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="p">:</span><span class="ss">"DBNAME"</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="ss">"role"</span><span class="p">;</span>
+
+<span class="c1">-- Read the tables the APs query (adapt the schema). Covers the tables that exist now: rerun</span>
+<span class="c1">-- after adding tables, or the circuit store cleanup fails on them</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">USAGE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="ss">"role"</span><span class="p">;</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="n">TABLES</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="k">SCHEMA</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="ss">"role"</span><span class="p">;</span>
+
+<span class="c1">-- Bound a query's temporary files (PROVENANCE_TEMP_FILE_LIMIT), cluster-wide. Without it, the</span>
+<span class="c1">-- service logs a warning on every query and leaves them unbounded</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">PARAMETER</span><span class="w"> </span><span class="n">temp_file_limit</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="ss">"role"</span><span class="p">;</span>
+
+<span class="c1">-- Reclaim the circuit store: circuit_cleanup reads the provenance column of every table,</span>
+<span class="c1">-- ProvSQL's own included</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">provsql</span><span class="p">.</span><span class="n">update_provenance</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="ss">"role"</span><span class="p">;</span>
+
+<span class="c1">-- Keep the result of a provenance query in a table, as every aggregate query does: ProvSQL</span>
+<span class="c1">-- records the table in table_info, with the role's rights</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">INSERT</span><span class="p">,</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">provsql</span><span class="p">.</span><span class="n">table_info</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="ss">"role"</span><span class="p">;</span>
+
+<span class="c1">-- Drop a table: ProvSQL's cleanup_table_info event trigger deletes from this registry, with</span>
+<span class="c1">-- the role's rights. Without it, no DROP TABLE works in the database</span>
+<span class="k">GRANT</span><span class="w"> </span><span class="k">SELECT</span><span class="p">,</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">provsql</span><span class="p">.</span><span class="n">provenance_mapping_registry</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="p">:</span><span class="ss">"role"</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li>Annotating a table (<code>add_provenance</code>) adds a column to it, which only its owner can do. Make the role own the tables it annotates (<code>ALTER TABLE ... OWNER TO</code>), or have their owner annotate them first (<code>SELECT provsql.add_provenance('public.&lt;table&gt;')</code>).</li>
+<li>Annotating a table rewrites it, in one transaction holding an exclusive lock on it. A backup (<code>pg_dump</code>) started meanwhile holds the table empty, without an error. On a large table, annotate it by hand outside backup hours rather than leaving it to the service's first query.</li>
+<li>The CSV data sources' database (<code>playground</code>) also needs <code>GRANT CREATE ON DATABASE playground</code>: each task loads its files into a schema of its own, dropped afterwards.</li>
+<li>A table annotated by an older ProvSQL has a <code>provsql</code> column but no <code>provenance_guard</code> trigger, and queries on it fail with <em>Table is not annotated</em>. Drop its <code>provsql</code> column, and what ap-explanation 1.x left with it: its <code>provsql_ref</code> column (else it shows in <code>SELECT *</code> answers), its <code>&lt;table&gt;_provkey</code> and <code>&lt;table&gt;_prov&lt;semiring&gt;</code> tables and the <code>*_mapping</code> views. Dropping those tables needs the <code>provenance_mapping_registry</code> grant above. The service annotates the table again on its next query.</li>
+</ul>
+<h3 id="infrastructure">Infrastructure<a class="headerlink" href="#infrastructure" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REDIS_BROKER_URI</code></td>
+<td>No</td>
+<td><code>redis://redis:6379/0</code></td>
+<td>Redis URL used as Celery broker, result backend, cache and distributed lock</td>
+</tr>
+<tr>
+<td><code>USE_EMBEDDED_CELERY_WORKER</code></td>
+<td>No</td>
+<td><code>true</code></td>
+<td>Start a Celery worker inside the FastAPI process. Set to <code>false</code> when using standalone workers</td>
+</tr>
+<tr>
+<td><code>WORKER_CONCURRENCY</code></td>
+<td>No</td>
+<td><code>2</code></td>
+<td>Tasks a worker runs at once, embedded or standalone. A task waiting for its database's lock or for the row budget holds its slot, so with 2, two tasks on a busy database block those of the others. It does not bound PostgreSQL's memory, but more tasks need more free disk: see <a href="#queries-at-once">Queries at once</a></td>
+</tr>
+<tr>
+<td><code>CACHE_TTL_SECONDS</code></td>
+<td>No</td>
+<td><code>3600</code></td>
+<td>How long (seconds) an explanation stays in the Redis cache. A task asking for the same AP meanwhile gets it without querying the database, even if the data changed</td>
+</tr>
+<tr>
+<td><code>S3_MOUNT_PATH</code></td>
+<td>No</td>
+<td><code>/mnt/s3</code></td>
+<td>Local path where CSV source files are mounted (used by the CSV data source)</td>
+</tr>
+<tr>
+<td><code>ROOT_PATH</code></td>
+<td>No</td>
+<td><code>""</code></td>
+<td>API root path when behind a reverse proxy</td>
+</tr>
+</tbody>
+</table>
+<h3 id="provenance-query-limits">Provenance query limits<a class="headerlink" href="#provenance-query-limits" title="Permanent link">&para;</a></h3>
+<p>Set on the transaction running each provenance query only (<code>SET LOCAL</code>): annotation and the other clients of the database keep the server's values. Values use PostgreSQL's syntax; an empty value leaves the server's setting. A query stopped by one of them fails its task with a message naming the limit.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PROVENANCE_STATEMENT_TIMEOUT</code></td>
+<td>No</td>
+<td><code>10min</code></td>
+<td><code>statement_timeout</code>. The one bound that holds whatever process grows, ProvSQL's store worker included (ProvSQL honours cancellation). It also bounds how long a query holds the per-database lock</td>
+</tr>
+<tr>
+<td><code>PROVENANCE_MAX_MEMORY</code></td>
+<td>No</td>
+<td><code>1GB</code></td>
+<td><code>provsql.max_memory</code>: the memory ProvSQL's evaluations may add to the query's backend. Does not cover ProvSQL's store worker</td>
+</tr>
+<tr>
+<td><code>PROVENANCE_TEMP_FILE_LIMIT</code></td>
+<td>No</td>
+<td><code>5GB</code></td>
+<td><code>temp_file_limit</code>. PostgreSQL's default is no limit, so a query can fill the disk. Needs a superuser (or <code>GRANT SET ON PARAMETER temp_file_limit</code>); skipped with a warning otherwise</td>
+</tr>
+<tr>
+<td><code>PROVENANCE_MAX_PARALLEL_WORKERS</code></td>
+<td>No</td>
+<td><code>0</code></td>
+<td><code>max_parallel_workers_per_gather</code>. Parallel workers grow outside <code>provsql.max_memory</code>'s budget</td>
+</tr>
+<tr>
+<td><code>PROVENANCE_MAX_AGGREGATED_ROWS</code></td>
+<td>No</td>
+<td><code>8000000</code></td>
+<td>Most rows the aggregates of the provenance queries running at once on one PostgreSQL server may receive, all its databases together (see below). ProvSQL builds a gate per aggregated row while the query runs, before <code>provsql.max_memory</code> applies, and past about 16 million rows on a 3 or 4 GB server its store worker is killed (the server restarts) or hangs. The query is first run without provenance, under <code>EXPLAIN ANALYZE</code>, to count them: PostgreSQL's estimates are far off on joins on expressions. A query over more rows is refused; one that fits waits until the others leave it enough. Empty skips the check and the wait</td>
+</tr>
+<tr>
+<td><code>PROVENANCE_MIN_RESERVED_ROWS</code></td>
+<td>No</td>
+<td>an eighth of <code>PROVENANCE_MAX_AGGREGATED_ROWS</code></td>
+<td>Rows of that budget each query reserves at least, with or without aggregates: their evaluations add up in ProvSQL's store worker too. With the default, at most eight provenance queries run at once on a server</td>
+</tr>
+<tr>
+<td><code>PROVENANCE_PRECHECK_TIMEOUT</code></td>
+<td>No</td>
+<td><code>180s</code></td>
+<td><code>statement_timeout</code> of that plain run. A query slower than this without provenance is refused. PostgreSQL may plan the plain query much worse than ProvSQL's rewritten one: a question of the meteo use case whose provenance query takes 0.3 s was refused at 60 s, and explained in 157 s with 300 s</td>
+</tr>
+<tr>
+<td><code>PROVENANCE_MAX_FORMULA_ROWS</code></td>
+<td>No</td>
+<td><code>100</code></td>
+<td>Most rows of an aggregate's formula returned (<code>sr_formula_rows</code>): the first is the aggregate and its number of terms (<code>#1 = #1.1+…+#1.n (n terms)</code>), each other a term of a few dozen symbols. The formula is <code>truncated</code> past it</td>
+</tr>
+</tbody>
+</table>
+<h4 id="choosing-provenance_max_aggregated_rows">Choosing <code>PROVENANCE_MAX_AGGREGATED_ROWS</code><a class="headerlink" href="#choosing-provenance_max_aggregated_rows" title="Permanent link">&para;</a></h4>
+<p>It depends on the database server's RAM, which ap-explanation cannot see. Measured with <code>provsql.max_memory = 1GB</code>, on a single query summing a two-table join, set to half of the largest aggregate the server builds within <code>PROVENANCE_STATEMENT_TIMEOUT</code>'s default, as a margin for the other applications of the server:</p>
+<table>
+<thead>
+<tr>
+<th>Server RAM</th>
+<th>Largest aggregate</th>
+<th><code>PROVENANCE_MAX_AGGREGATED_ROWS</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 GB</td>
+<td>16 million built, crash at 20 million</td>
+<td><strong>8,000,000</strong></td>
+</tr>
+<tr>
+<td>4 GiB</td>
+<td>16 million built, hang at 25 million</td>
+<td><strong>8,000,000</strong></td>
+</tr>
+<tr>
+<td>8 GB</td>
+<td>25 million built in 2 minutes, 36 million in 19 minutes (past <code>statement_timeout</code>), hang at 49 million</td>
+<td><strong>12,500,000</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The limit protects the building of the aggregate only: past it, ProvSQL stops the evaluation at <code>provsql.max_memory</code> or <code>statement_timeout</code>.</p>
+<p>To measure it on a given server, run <code>scripts/calibrate_max_aggregated_rows.sh</code> against a copy of it, with the same RAM and settings: it crashes the server it runs on. A larger <code>PROVENANCE_MAX_MEMORY</code>, joins of more tables, or other applications on the server all lower the threshold.</p>
+<h4 id="one-budget-per-server">One budget per server<a class="headerlink" href="#one-budget-per-server" title="Permanent link">&para;</a></h4>
+<p>ProvSQL builds the aggregates of every database of a server in one store worker, so the queries of different databases add up: on a 3 GB server, two queries of 8 million rows each run together, but two of 10 million each stall until <code>statement_timeout</code>, where each alone takes a minute. The memory is freed when a query ends: the same two run one after the other without trouble.</p>
+<p>So <code>PROVENANCE_MAX_AGGREGATED_ROWS</code> is shared by all the provenance queries of a server (its host and port), whatever their database or worker. Each one reserves the rows of its aggregates, counted by the pre-check, or <code>PROVENANCE_MIN_RESERVED_ROWS</code> if more, and waits until they are free; the first one that does not fit goes next, so a large query is not starved by small ones. Reservations are kept in Redis, and expire a minute after a worker that crashed holding them.</p>
+<p>The minimum is because evaluations add up as well: two <code>sr_formula</code> evaluations of 4 million rows at once crash a 3 GB server, where one alone is stopped by <code>provsql.max_memory</code> (ap-explanation reads an aggregate's formula with <code>sr_formula_rows</code> instead, which stops at its first rows). Queries without aggregates weigh little: ProvSQL keeps a gate per result row, about 140 bytes, and evaluating each row's provenance takes about 85 µs, so <code>statement_timeout</code> stops them first. On a 3 GB server, eight of 1 million result rows run together (the store worker reaches 0.7 GB), and eight of 2 million are all stopped by <code>statement_timeout</code>, without a crash. Hence the default of an eighth.</p>
+<h4 id="queries-at-once">Queries at once<a class="headerlink" href="#queries-at-once" title="Permanent link">&para;</a></h4>
+<p>Three things bound the provenance queries running together:</p>
+<ul>
+<li><strong>Per database</strong>: one at a time (the per-database lock). A server with a single database never runs two.</li>
+<li><strong>Per worker</strong>: <code>WORKER_CONCURRENCY</code> tasks, waiting ones included. It sets throughput, not load: a task waiting for a lock or for the budget holds its slot, so raising it keeps a busy database from holding back the others.</li>
+<li><strong>Per server</strong>: the row budget, <code>PROVENANCE_MAX_AGGREGATED_ROWS / PROVENANCE_MIN_RESERVED_ROWS</code> queries at most, whatever the number of workers. This is the bound that protects the server's memory.</li>
+</ul>
+<p><code>provsql.max_memory</code> applies to each query: a query's backend measured up to 1.16 GB with <code>1GB</code>. On a 4 GB server with the default limits, the meteo use case's heaviest questions, sent all at once:</p>
+<table>
+<thead>
+<tr>
+<th>Queries at once on the server</th>
+<th>Peak memory (processes)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 (one database)</td>
+<td>1.6 GB</td>
+<td>no crash</td>
+</tr>
+<tr>
+<td>4 (four databases)</td>
+<td>2.9 GB</td>
+<td>no crash</td>
+</tr>
+<tr>
+<td>3 (five databases, <code>PROVENANCE_MIN_RESERVED_ROWS=2000000</code>, <code>PROVENANCE_TEMP_FILE_LIMIT=1GB</code>)</td>
+<td>2.1 GB</td>
+<td>no out-of-memory kill; the test stopped when the disk ran out</td>
+</tr>
+</tbody>
+</table>
+<p>So on a 4 GB server, set <code>PROVENANCE_MIN_RESERVED_ROWS</code> to a quarter of <code>PROVENANCE_MAX_AGGREGATED_ROWS</code> (2,000,000) for at most four queries, or to half (4,000,000) for two, the most that cannot exceed the RAM even if each reaches <code>provsql.max_memory</code>. The default, an eighth, allows eight. Aggregates of millions of rows lower it further: two of 3.2 million rows leave too little of 8 million for a third.</p>
+<p>The disk, not the memory, gave out first. ProvSQL writes the circuit of every query to its store, on disk, and keeps it (see <a href="../usage/#reclaiming-the-circuit-store">Reclaiming the circuit store</a>); queries also write up to <code>PROVENANCE_TEMP_FILE_LIMIT</code> of temporary files each, the pre-check included, which the budget does not count. Three of the meteo use case's heaviest questions running together took 4.5 GB in two minutes. When the disk fills, ProvSQL's store worker dies (<code>SIGBUS</code>) and the whole server restarts. The service reclaims the store after a task that grew it, so the disk needs room for the largest single task (0.7 GB for the meteo use case's heaviest question on the City of Zurich data), not for every query ever run. A server runs at most one task per database, and no more than the <code>WORKER_CONCURRENCY</code> of all workers together: keep that many times the largest task free, plus <code>PROVENANCE_TEMP_FILE_LIMIT</code> each.</p>
+<h3 id="llm-natural-language-explanations-optional">LLM — Natural-language explanations (optional)<a class="headerlink" href="#llm-natural-language-explanations-optional" title="Permanent link">&para;</a></h3>
+<p>When <code>LLM_API_BASE</code> is not set, natural-language explanations are silently disabled and the service falls back to returning only the raw semiring result.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LLM_API_BASE</code></td>
+<td>No</td>
+<td>—</td>
+<td>Base URL of an OpenAI-compatible LLM API. If omitted, NL explanations are disabled</td>
+</tr>
+<tr>
+<td><code>LLM_API_MODEL</code></td>
+<td>If <code>LLM_API_BASE</code> set</td>
+<td>—</td>
+<td>Model name to pass to the LLM API (e.g. <code>gpt-4o</code>, <code>mistral-7b</code>)</td>
+</tr>
+<tr>
+<td><code>LLM_API_KEY</code></td>
+<td>No</td>
+<td>—</td>
+<td>API key for the LLM endpoint. Leave empty for unauthenticated / local endpoints</td>
+</tr>
+<tr>
+<td><code>LLM_SSL_VERIFY</code></td>
+<td>No</td>
+<td><code>true</code></td>
+<td>Set to <code>false</code> to disable TLS certificate verification for the LLM endpoint (useful for self-hosted models with self-signed certs)</td>
+</tr>
+<tr>
+<td><code>LLM_TIMEOUT</code></td>
+<td>No</td>
+<td><code>300</code></td>
+<td>Seconds to wait for a completion before giving up. Without it an unresponsive endpoint stalls the explain task for as long as it holds the per-database lock</td>
+</tr>
+</tbody>
+</table>
+<h3 id="authentication-and-authorization-oidc">Authentication and authorization (OIDC)<a class="headerlink" href="#authentication-and-authorization-oidc" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OIDC_ISSUER</code></td>
+<td>No</td>
+<td>—</td>
+<td>OIDC issuer URL (e.g. <code>https://keycloak.example.com/realms/myrealm</code>). If not set, authentication and authorization are <strong>disabled</strong> and all endpoints are publicly accessible</td>
+</tr>
+<tr>
+<td><code>OIDC_CLIENT_ID</code></td>
+<td>If <code>OIDC_ISSUER</code> set</td>
+<td>—</td>
+<td>Client ID: the audience tokens must carry, and the service account that looks datasets up in MoMa</td>
+</tr>
+<tr>
+<td><code>OIDC_CLIENT_SECRET</code></td>
+<td>For dataset lookups</td>
+<td>—</td>
+<td>Secret of that client, for its client-credentials token</td>
+</tr>
+<tr>
+<td><code>MOMA_URL</code></td>
+<td>For dataset lookups</td>
+<td>—</td>
+<td>moma-management base URL (e.g. <code>http://moma-management-new-service:5000</code>). Without it, or without the client secret, only admin, curator and system callers may explain an AP</td>
+</tr>
+<tr>
+<td><code>PERMISSIONS_GATEWAY_URL</code></td>
+<td>No</td>
+<td>—</td>
+<td>dg-app-api base URL, which answers the caller's dataset grants. If not set, only the token is checked</td>
+</tr>
+<tr>
+<td><code>JWKS_TTL_SECONDS</code></td>
+<td>No</td>
+<td><code>300</code></td>
+<td>How long (seconds) the JWKS public key cache is valid before being refreshed</td>
+</tr>
+</tbody>
+</table>
+<p>When enabled, every endpoint but <code>/</code>, <code>/api/v1/health</code> and <code>/api/v1/ready</code> requires <code>Authorization: Bearer &lt;token&gt;</code>:</p>
+<ol>
+<li><strong>Token:</strong> signature (RS256, JWKS from <code>{OIDC_ISSUER}/protocol/openid-connect/certs</code>), issuer, audience and expiry are checked; <code>UserId</code> (<code>sub</code>) and <code>ClientId</code> (<code>azp</code>) are bound to the request's logs. The caller needs a DataGEMS realm role (<code>realm_access.roles</code>): <code>dg_user</code>, <code>dg_dataset-uploader</code>, <code>dg_dataset-curator</code>, <code>dg_admin</code> or <code>dg_system</code>.</li>
+<li><strong>Explaining an AP</strong> (<code>POST /api/v1/aps/explanation[/{semiring}]</code>) returns rows of the dataset the AP reads, so it needs the <code>dg_ds-download</code> grant on that dataset. The service asks MoMa, as its own service account, which datasets hold the AP's <code>RelationalDatabase</code> / <code>CsvSet</code> node, then asks the gateway whether the caller holds the grant. <code>dg_admin</code>, <code>dg_dataset-curator</code> and <code>dg_system</code> skip both. A node MoMa does not know is for them only.</li>
+<li><strong>Reading a task</strong> (<code>GET /api/v1/aps/explanation/{task_id}</code>): only its submitter, or an admin, curator or system caller. Anyone else gets <code>404</code>.</li>
+</ol>
+<p>The error responses are listed in <a href="../error-codes/">Error codes</a>.</p>
+<h3 id="observability-opentelemetry">Observability (OpenTelemetry)<a class="headerlink" href="#observability-opentelemetry" title="Permanent link">&para;</a></h3>
+<p>The app and the Celery worker are launched via <a href="https://signoz.io/docs/instrumentation/opentelemetry-python/">zero-code auto-instrumentation</a> (<code>opentelemetry-instrument</code>, see <code>Dockerfile</code>), so no code changes are needed to get traces for FastAPI, Celery, psycopg, redis, httpx, and the LLM client. Export is <strong>disabled by default</strong> — set an OTLP endpoint and switch the exporters on to enable it.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OTEL_SERVICE_NAME</code></td>
+<td>No</td>
+<td><code>ap-explanation</code></td>
+<td>Service name reported to the OTLP backend</td>
+</tr>
+<tr>
+<td><code>OTEL_TRACES_EXPORTER</code></td>
+<td>No</td>
+<td><code>none</code></td>
+<td>Set to <code>otlp</code> to export traces</td>
+</tr>
+<tr>
+<td><code>OTEL_METRICS_EXPORTER</code></td>
+<td>No</td>
+<td><code>none</code></td>
+<td>Set to <code>otlp</code> to export metrics</td>
+</tr>
+<tr>
+<td><code>OTEL_LOGS_EXPORTER</code></td>
+<td>No</td>
+<td><code>none</code></td>
+<td>Set to <code>otlp</code> to export logs</td>
+</tr>
+<tr>
+<td><code>OTEL_EXPORTER_OTLP_ENDPOINT</code></td>
+<td>If any exporter is enabled</td>
+<td>—</td>
+<td>OTLP collector endpoint, e.g. <code>http://otel-collector:4317</code></td>
+</tr>
+<tr>
+<td><code>OTEL_EXPORTER_OTLP_HEADERS</code></td>
+<td>No</td>
+<td>—</td>
+<td>Extra headers for the OTLP exporter (e.g. an ingestion key), comma-separated <code>key=value</code> pairs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="database-connection-behavior">Database Connection Behavior<a class="headerlink" href="#database-connection-behavior" title="Permanent link">&para;</a></h3>
+<p>The service supports a dual-database architecture:</p>
+<ol>
+<li><strong>Primary Connection</strong>: The service first attempts to connect to the database specified in the Analytical Pattern on the primary PostgreSQL server (<code>POSTGRES_HOST:POSTGRES_PORT</code>)</li>
+<li><strong>Fallback Connection</strong>: If the database doesn't exist on the primary server, the service automatically falls back to the Timescale server (<code>POSTGRES_TIMESCALE_HOST:POSTGRES_TIMESCALE_PORT</code>)</li>
+<li><strong>Error Handling</strong>: If the database doesn't exist on either server, a <code>DatabaseNotFoundError</code> is raised</li>
+</ol>
+<p>This architecture allows for flexible database deployment, supporting scenarios where databases are distributed across multiple PostgreSQL instances.</p>
+<h2 id="postgresql-with-provsql">PostgreSQL with ProvSQL<a class="headerlink" href="#postgresql-with-provsql" title="Permanent link">&para;</a></h2>
+<h3 id="database-requirements">Database Requirements<a class="headerlink" href="#database-requirements" title="Permanent link">&para;</a></h3>
+<p>The service <strong>requires</strong> a PostgreSQL database with the following:</p>
+<ol>
+<li>
+<p><strong>ProvSQL Extension</strong>: The database must have the <a href="https://github.com/PierreSenellart/provsql">ProvSQL extension</a> installed and enabled. ProvSQL provides provenance tracking capabilities for SQL queries.</p>
+</li>
+<li>
+<p><strong>Semirings</strong>: ProvSQL's built-in semirings are used directly; the service creates no custom types or functions in your database.</p>
+</li>
+</ol>
+<h3 id="using-the-pre-configured-docker-image">Using the Pre-configured Docker Image<a class="headerlink" href="#using-the-pre-configured-docker-image" title="Permanent link">&para;</a></h3>
+<p>A pre-configured Docker image with PostgreSQL and ProvSQL is available:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>dependencies/postgres-provsql
+docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>postgres-provsql<span class="w"> </span>.
+</code></pre></div>
+<p>This image includes:
+- PostgreSQL with the ProvSQL extension pre-installed
+- All necessary dependencies and configurations</p>
+<h2 id="testing-configuration">Testing Configuration<a class="headerlink" href="#testing-configuration" title="Permanent link">&para;</a></h2>
+<p>Tests automatically use testcontainers to spin up a PostgreSQL instance with ProvSQL. No manual configuration needed for running tests:</p>
+<div class="highlight"><pre><span></span><code>pytest<span class="w"> </span>tests/
+</code></pre></div>
+<p>The test configuration is defined in <code>tests/conftest.py</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+  <footer class="custom-footer">
+    <div class="footer-content">
+      <img src="../images/EN-Funded-by-the-EU-POS-7.png" alt="EU logo" class="footer-logo" />
+      <p class="footer-text">
+        DataGEMS is a Research and Innovation Action funded by the European Union under the Horizon Europe Research and Innovation Programme via Grant Agreement No 101188416.
+      </p>
+
+      <div class="footer-social-icons">
+        
+          <a href="https://github.com/datagems-eosc/" target="_blank" rel="noopener">
+            <span class="icon">
+              <i class="fab fa-github"></i>
+            </span>
+          </a>
+        
+          <a href="https://www.instagram.com/datagems_eosc" target="_blank" rel="noopener">
+            <span class="icon">
+              <i class="fab fa-instagram"></i>
+            </span>
+          </a>
+        
+          <a href="https://x.com/datagems_eosc" target="_blank" rel="noopener">
+            <span class="icon">
+              <i class="fab fa-x-twitter"></i>
+            </span>
+          </a>
+        
+          <a href="https://www.youtube.com/@DataGEMS-65n" target="_blank" rel="noopener">
+            <span class="icon">
+              <i class="fab fa-youtube"></i>
+            </span>
+          </a>
+        
+          <a href="https://www.linkedin.com/company/eosc-datagems" target="_blank" rel="noopener">
+            <span class="icon">
+              <i class="fab fa-linkedin"></i>
+            </span>
+          </a>
+        
+          <a href="https://www.facebook.com/datagems.eosc/" target="_blank" rel="noopener">
+            <span class="icon">
+              <i class="fab fa-facebook"></i>
+            </span>
+          </a>
+        
+      </div>
+    </div>
+  </footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.path", "navigation.top"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
