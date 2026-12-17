@@ -18,6 +18,21 @@ from ap_explanation.repositories.schema import SchemaRepository
 from ap_explanation.settings import QueryLimits
 
 
+# What the explanation prompt may carry of the provenance. One row of a COUNT over
+# thousands of tuples is a formula as long as the whole prompt window, so each row gets
+# an equal share and the rest of its formula is cut (the explanation says so).
+# shortcut: characters, not tokens; a formula is about 2.5 characters per token.
+PROVENANCE_PROMPT_CHARS = 200_000
+
+
+def _fit(derivations: list[Derivation], limit: int = PROVENANCE_PROMPT_CHARS) -> str:
+    rows = [repr(d) for d in derivations]
+    share = limit // max(len(rows), 1)
+    rows = [r if len(r) <= share else f"{r[:share]} ...[provenance cut: {len(r) - share} more characters]"
+            for r in rows]
+    return "[" + ", ".join(rows) + "]"
+
+
 class ProvenanceService:
     """
     Service layer for provenance operations.
@@ -177,4 +192,4 @@ class ProvenanceService:
         Generate a human-readable explanation from provenance results.
         """
         schema = await self._schemas.get_definition(schema_name)
-        return await self._explainer.explain(sql_query, str(provenance_results), schema)
+        return await self._explainer.explain(sql_query, _fit(provenance_results), schema)

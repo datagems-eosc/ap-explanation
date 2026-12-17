@@ -55,3 +55,23 @@ async def test_ko_other_provsql_errors_not_retried(all_semirings: list[DbSemirin
     with pytest.raises(ProvSqlInternalError):
         await ProvenanceService(repo, None, None).compute_provenance("s", "q", all_semirings)  # type: ignore
     assert len(repo.calls) == 1
+
+
+def test_a_long_provenance_is_cut_per_row_for_the_prompt():
+    from ap_explanation.services.provenance import _fit
+
+    rows = [Derivation(answer={"country": c}, provenance={}) for c in ("a", "b")]
+    rows[0].answer["formula"] = "x" * 5000
+    fitted = _fit(rows, limit=1000)
+
+    assert len(fitted) < 1500
+    assert "provenance cut" in fitted
+    assert "'country': 'b'" in fitted  # the second row is still there
+
+
+def test_a_short_provenance_is_sent_as_it_always_was():
+    from ap_explanation.services.provenance import _fit
+
+    rows = [Derivation(answer={"country": "a"}, provenance={})]
+
+    assert _fit(rows) == str(rows)

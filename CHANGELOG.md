@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.1.1 — 2026-12-17
+
+### Bug Fixes
+
+- **A long provenance no longer overflows the explanation prompt** — a `COUNT` over thousands of tuples gave one row a formula as long as the model's whole context window, and the explanation failed with `ContextWindowExceededError`. Each result row now gets an equal share of 200,000 characters of the prompt; the rest of a longer formula is cut and the prompt says how much. A result that fits is sent as before.
+
 ## v3.1.0 — 2026-12-17
 
 ### Bug Fixes
