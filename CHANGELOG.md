@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## v3.1.0 — 2026-12-17
+
+### Bug Fixes
+
+- **CSV columns are typed** — a CsvSet table was all text, so `position = 1`, `year > 2010` or `SUM(points)` failed. Each column now gets the first of `bigint`, `numeric`, `date`, `timestamptz` that all its values fit, else stays text. A number with a leading zero (`007`) or a `+` (`+33612345678`) stays text; empty and `\N` cells are NULL in typed columns, `\N` is NULL in text ones. Each file is typed on its own: a join key that is all numbers in one file but holds a word such as `N/A` in the other compares `bigint` with `text` and fails.
+- **CSV table names keep their underscores** — `relf1__circuits.csv` was loaded as `relf1_circuits`, so a query naming `relf1__circuits` failed.
+
+## v3.0.0 — 2026-12-07
 
 ### Breaking Changes
 

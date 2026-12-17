@@ -35,5 +35,8 @@ class CsvSetDataSource(DataSource):
         return self._schema_name
 
     def table_name(self, node: Data) -> str:
+        """The file name without its extension, lowercased, every run of other characters
+        than letters, digits and `_` made one `_`. Underscores are kept as they are:
+        a query names `relf1__circuits` after `relf1__circuits.csv`."""
         stem = Path(node.name).stem
-        return re.sub(r'[^a-zA-Z0-9]+', '_', stem).strip('_').lower()
+        return re.sub(r'[^a-zA-Z0-9_]+', '_', stem).strip('_').lower()

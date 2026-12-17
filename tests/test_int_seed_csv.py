@@ -71,3 +71,39 @@ def test_csv_source_without_content_url_is_refused():
     """A CSV node without 'contentUrl' cannot be loaded: refused when the AP is parsed."""
     with pytest.raises(ValueError, match="contentUrl"):
         CsvSetDataSource(base_node=CsvSet(name="csvs"), data_nodes=[Data(name="assessment.csv")])
+
+
+def test_table_names_keep_their_underscores():
+    """A query names `relf1__circuits` after `relf1__circuits.csv`."""
+    ds = _make_csv_source(["relf1__circuits.csv", "Movie Countries.csv"])
+    assert ds.table_names == ["relf1__circuits", "movie_countries"]
+
+
+@pytest.mark.asyncio
+async def test_columns_get_the_type_all_their_values_fit(db_connection: AsyncConnection, tmp_path: Path):
+    """CSV text becomes integers, numbers, dates and timestamps where every value fits,
+    so that `position = 1` or SUM(points) work; \\N and empty cells are NULL."""
+    (tmp_path / "csvs").mkdir()
+    (tmp_path / "csvs" / "results.csv").write_text(
+        "position,points,day,born,code,driver,empty,phone\n"
+        "1,25.5,2024-03-02,1985-01-07T00:00:00Z,007,Hamilton,,+33612345678\n"
+        "\\N,18,2024-03-09,\\N,044,\\N,,+442071234567\n"
+        "3,,2024-03-16,1997-09-30T00:00:00Z,,Leclerc,,\n",
+        encoding="utf-8")
+    ds = _make_csv_source(["results.csv"])
+
+    async with seed_database(ds, db_connection, tmp_path):
+        cursor = await db_connection.execute(
+            "SELECT column_name, data_type FROM information_schema.columns "
+            "WHERE table_schema = %s AND table_name = 'results' ORDER BY ordinal_position", (ds.schema_name,))
+        types = dict(await cursor.fetchall())
+        cursor = await db_connection.execute(SQL(
+            "SELECT driver, SUM(points) FROM {}.results WHERE position = 1 OR position IS NULL "
+            "GROUP BY driver ORDER BY driver").format(Identifier(ds.schema_name)))
+        rows = await cursor.fetchall()
+
+    assert types == {"position": "bigint", "points": "numeric", "day": "date",
+                     "born": "timestamp with time zone",
+                     # A leading zero or a "+" makes a code, not a number; no value at all stays text.
+                     "code": "text", "driver": "text", "empty": "text", "phone": "text"}
+    assert rows == [("Hamilton", 25.5), (None, 18)]

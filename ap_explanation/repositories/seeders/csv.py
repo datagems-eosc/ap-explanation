@@ -90,6 +90,52 @@ async def _create_table_from_path(data_source: CsvSetDataSource, conn: AsyncConn
             while chunk := f.read(2 ** 16):
                 await copy.write(chunk)
 
+    await _type_columns(conn, schema, Identifier(table_name), [h.strip() for h in headers])
+
+
+# A CSV holds text. A column becomes the first of these types that all its values fit:
+# `position = 1`, `year > 2010` or SUM(points) fail on text. A number written with a
+# leading zero ("007") or a "+" ("+33612345678") is a code and stays text. Empty and \N
+# (the NULL of PostgreSQL and MySQL dumps) are NULL in every column.
+# shortcut: each file is typed on its own. A join key that is all numbers in one file but
+# holds one "N/A" in the other compares bigint with text and fails; the AP would have to
+# give the types.
+_NULLS = SQL("('', '\\N')")
+_TYPES = {
+    "bigint": SQL("pg_input_is_valid({c}, 'bigint') AND {c} !~ '^ *([+]|-?0[0-9])'"),
+    "numeric": SQL("pg_input_is_valid({c}, 'numeric') AND {c} ~ '[0-9]' AND {c} !~ '^ *([+]|-?0[0-9])'"),
+    "date": SQL("{c} ~ '^[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}$' AND pg_input_is_valid({c}, 'date')"),
+    "timestamptz": SQL("{c} ~ '^[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}[T ][0-9]' AND pg_input_is_valid({c}, 'timestamptz')"),
+}
+
+
+async def _type_columns(conn: AsyncConnection, schema: Identifier, table: Identifier, headers: list[str]) -> None:
+    """Give each column of a loaded CSV table the narrowest type all its values fit,
+    in one scan and one rewrite. A column with no value, or a value of no such type,
+    stays text."""
+    checks = []
+    for header in headers:
+        # One array per column: PostgreSQL allows 1664 values in a SELECT, a table 1600 columns.
+        c = Identifier(header)
+        tests = [SQL("bool_and({}) FILTER (WHERE {} NOT IN {})").format(test.format(c=c), c, _NULLS)
+                 for test in _TYPES.values()]
+        tests.append(SQL("bool_or({} = '\\N')").format(c))
+        checks.append(SQL("ARRAY[{}]").format(SQL(", ").join(tests)))
+    cursor = await conn.execute(SQL("SELECT {} FROM {}.{}").format(SQL(", ").join(checks), schema, table))
+    row = await cursor.fetchone()
+    assert row is not None
+    changes = []
+    for header, fits in zip(headers, row):
+        kind = next((name for name, ok in zip(_TYPES, fits) if ok), None)
+        c = Identifier(header)
+        if kind:
+            changes.append(SQL("ALTER COLUMN {} TYPE {} USING NULLIF(NULLIF({}, ''), '\\N')::{}").format(
+                c, SQL(kind), c, SQL(kind)))
+        elif fits[-1]:
+            changes.append(SQL("ALTER COLUMN {} TYPE text USING NULLIF({}, '\\N')").format(c, c))
+    if changes:
+        await conn.execute(SQL("ALTER TABLE {}.{} {}").format(schema, table, SQL(", ").join(changes)))
+
 
 async def _teardown(conn: AsyncConnection, schema: Identifier) -> None:
     try:
