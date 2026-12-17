@@ -107,3 +107,20 @@ async def test_columns_get_the_type_all_their_values_fit(db_connection: AsyncCon
                      # A leading zero or a "+" makes a code, not a number; no value at all stays text.
                      "code": "text", "driver": "text", "empty": "text", "phone": "text"}
     assert rows == [("Hamilton", 25.5), (None, 18)]
+
+
+@pytest.mark.asyncio
+async def test_a_file_that_shows_up_late_in_the_mount_is_waited_for(tmp_path: Path):
+    import asyncio
+
+    from ap_explanation.repositories.seeders.csv import _wait_for
+
+    late = tmp_path / "late.csv"
+    asyncio.get_running_loop().call_later(1.5, late.write_text, "a\n1\n")
+
+    await _wait_for(late, seconds=5)
+
+    assert late.exists()
+    missing = tmp_path / "never.csv"
+    await _wait_for(missing, seconds=1)  # gives up, the caller's assert says why
+    assert not missing.exists()

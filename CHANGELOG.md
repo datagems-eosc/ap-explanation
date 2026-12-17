@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.1.2 — 2026-12-17
+
+### Bug Fixes
+
+- **A CSV uploaded a moment ago is waited for** — the `/s3` mount lists its folders from a cache of 10 s, so the files of a run Match values had just uploaded could be missing ("Local file ... does not exist for CSV node") when the explanation started. The seeder now waits up to 15 s for a file before giving up.
+
 ## v3.1.1 — 2026-12-17
 
 ### Bug Fixes

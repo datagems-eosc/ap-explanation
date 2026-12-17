@@ -4,6 +4,7 @@ Some type of Data requires seeding the database with tables and data (e.g. CSV s
 This module provides a context manager that performs the setup and teardown of the database for a given data source.
 """
 
+import asyncio
 import csv
 import logging
 from collections.abc import AsyncGenerator
@@ -18,6 +19,9 @@ from ap_explanation.domains.provenance.data_sources import CsvSetDataSource
 from .seed import seed_database
 
 logger = logging.getLogger(__name__)
+
+# Longer than the mount's directory cache.
+FILE_WAIT_SECONDS = 15
 
 
 @seed_database.register(CsvSetDataSource)
@@ -52,6 +56,7 @@ async def _setup(data_source: CsvSetDataSource, conn: AsyncConnection, schema: I
         content_url = node.content_url
         assert content_url is not None, "checked by CsvSetDataSource"
         local_path = _resolve_local_path(content_url, src_dir)
+        await _wait_for(local_path)
         assert local_path.exists(
         ), f"Local file '{local_path}' does not exist for CSV node '{node.name}'"
 
@@ -59,6 +64,15 @@ async def _setup(data_source: CsvSetDataSource, conn: AsyncConnection, schema: I
         logger.info(
             "Seeded table '%s.%s' from '%s'", schema, table_name, content_url
         )
+
+
+async def _wait_for(path: Path, seconds: int = FILE_WAIT_SECONDS) -> None:
+    """A file written to the bucket a moment ago may not show in the FUSE mount yet:
+    the mount lists its folders from a cache (`--dir-cache-time=10s`)."""
+    for _ in range(seconds):
+        if path.exists():
+            return
+        await asyncio.sleep(1)
 
 
 async def _create_table_from_path(data_source: CsvSetDataSource, conn: AsyncConnection, schema: Identifier, local_path: Path, table_name: str) -> None:
