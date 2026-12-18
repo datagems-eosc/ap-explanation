@@ -1,5 +1,11 @@
 # Changelog
 
+## v3.1.3 — 2026-12-18
+
+### Bug Fixes
+
+- **True/false CSV columns are booleans** — a CSV column whose values are all the words `true` or `false` (any case) is typed `boolean`, so `won = TRUE` works instead of failing with "text = boolean". `t`, `yes` or `1` stay text: they may be codes. Seen with a table Match values fills from model memory.
+
 ## v3.1.2 — 2026-12-17
 
 ### Bug Fixes

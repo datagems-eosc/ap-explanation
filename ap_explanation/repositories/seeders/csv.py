@@ -108,7 +108,7 @@ async def _create_table_from_path(data_source: CsvSetDataSource, conn: AsyncConn
 
 
 # A CSV holds text. A column becomes the first of these types that all its values fit:
-# `position = 1`, `year > 2010` or SUM(points) fail on text. A number written with a
+# `position = 1`, `year > 2010`, `won = TRUE` or SUM(points) fail on text. A number written with a
 # leading zero ("007") or a "+" ("+33612345678") is a code and stays text. Empty and \N
 # (the NULL of PostgreSQL and MySQL dumps) are NULL in every column.
 # shortcut: each file is typed on its own. A join key that is all numbers in one file but
@@ -120,6 +120,8 @@ _TYPES = {
     "numeric": SQL("pg_input_is_valid({c}, 'numeric') AND {c} ~ '[0-9]' AND {c} !~ '^ *([+]|-?0[0-9])'"),
     "date": SQL("{c} ~ '^[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}$' AND pg_input_is_valid({c}, 'date')"),
     "timestamptz": SQL("{c} ~ '^[0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}}[T ][0-9]' AND pg_input_is_valid({c}, 'timestamptz')"),
+    # Only the words: "1", "t" or "yes" may be codes.
+    "boolean": SQL("lower(btrim({c})) IN ('true', 'false')"),
 }
 
 
